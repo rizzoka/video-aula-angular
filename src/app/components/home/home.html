@@ -1,0 +1,31 @@
+<p>OI do vídeo  {{ name }}</p>
+
+<button [attr.aria-label]="idButton"></button> <!-- aria-label fornece um rótulo de texto para elementos que não possuem texto visível, como um ícone de "lupa" em um botão de pesquisa - acessibilidade -->
+
+<!-- atributos nativos do html como  id, class... podem ser usados sem os colchetes, mas quando são atributos dinâmicos, tem que usar o "attr." e os colchetes  -->
+
+<button (click)="submit()">Clique</button>
+<!-- evento de click do angular é só CLICK e não o Onclick -->
+
+@if(deveMostrarTitulo){
+    <h1>Meu Título</h1>
+} @else if(name == "Pastilha Valda"){
+    <h1>Meu título para Valda</h1>
+}
+ @else {
+    <h1>Não vai aparecer</h1>
+}
+<!-- essa maneira é a mais ATUALIZADA do Angular dos blocos condicionais!!!!!!! -->
+
+
+<!-- <h1 *ngIf="deveMostrarTitulo">Meu Título</h1> -->
+<!-- antigamente era assim e ainda tinha q importar o CommonModule em "home" - difícil demais  -->
+
+@for(item of listItems; track item){ 
+<!-- esse track é uma propriedade que ajuda o angular a renderizar a lista -->
+ <p>{{ item }}</p>
+}
+
+<h1>
+    {{ minhaPropsDeFora }}
+</h1>
